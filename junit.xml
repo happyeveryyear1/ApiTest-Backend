@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites disabled="0" errors="6" failures="27" tests="51" time="31.041938873007894">
+	<testsuite disabled="0" errors="6" failures="27" name="schemathesis" skipped="47" tests="51" time="31.041938873007894" hostname="tcse-v100-01">
+		<testcase name="POST /api/v1/travelservice/trips" time="0.153783">
+			<failure type="failure" message="1. Test Case ID: Jj4z0l  - Undocumented HTTP status code      Received: 400     Documented: 200, 201, 401, 403, 404  [400] Bad Request:      `{&quot;timestamp&quot;:1772247905473,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Can not deserialize instance of java.lang.String out of START_OBJECT token; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Can not deserialize instance of java.lang.String out of START_OBJECT token\n at [Source: java.io.PushbackInputStream@13cd063e; line: 1, column: 189] (through reference chain: travel.entity.Tr // Output truncated...`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;endTime&quot;: &quot;2000-01-01T00:00:00Z&quot;, &quot;routeId&quot;: &quot;&quot;, &quot;startingStationId&quot;: &quot;&quot;, &quot;startingTime&quot;: &quot;2000-01-01T00:00:00Z&quot;, &quot;stationsId&quot;: &quot;&quot;, &quot;terminalStationId&quot;: &quot;&quot;, &quot;trainTypeId&quot;: &quot;&quot;, &quot;tripId&quot;: {}}' http://122.112.193.220:30005/api/v1/travelservice/trips" />
+			<failure type="failure" message="1. Test Case ID: qeh3Vu  - Server error  - Undocumented HTTP status code      Received: 500     Documented: 200, 201, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247909881,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;exception&quot;:&quot;java.lang.NullPointerException&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/trips&quot;}`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://122.112.193.220:30005/api/v1/travelservice/trips" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="POST /api/v1/travelservice/trips/left" time="0.164713">
+			<failure type="failure" message="1. Test Case ID: ewyxXm  - Response violates schema      [] is not of type &quot;object&quot;      Schema:          {             &quot;type&quot;: &quot;object&quot;,             &quot;properties&quot;: {                 &quot;body&quot;: {                     &quot;type&quot;: &quot;object&quot;                 }             }         }      Value:          []  [200] OK:      `[]`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://122.112.193.220:30005/api/v1/travelservice/trips/left" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="POST /api/v1/travelservice/trips/routes" time="0.070187">
+			<failure type="failure" message="1. Test Case ID: EyciMa  - Undocumented HTTP status code      Received: 400     Documented: 200, 201, 401, 403, 404  [400] Bad Request:      `{&quot;timestamp&quot;:1772247909930,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Can not deserialize instance of java.util.ArrayList out of VALUE_FALSE token; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Can not deserialize instance of java.util.ArrayList out of VALUE_FALSE token\n at [Source: java.io.PushbackInputStream@37011241; line: 1, column: 1]&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/trips/rou // Output truncated...`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d false http://122.112.193.220:30005/api/v1/travelservice/trips/routes" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="POST /error" time="0.027636">
+			<failure type="failure" message="1. Test Case ID: 7lt3gN  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 201, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247905733,&quot;status&quot;:999,&quot;error&quot;:&quot;None&quot;,&quot;message&quot;:&quot;No message available&quot;}`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="POST /loggers/{name}" time="0.755902">
+			<failure type="failure" message="1. Test Case ID: vbqM9g  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  - Undocumented Content-Type      Received: text/html;charset=utf-8     Documented: application/vnd.spring-boot.actuator.v1+json, application/json  - Undocumented HTTP status code      Received: 400     Documented: 200, 201, 401, 403, 404  [400] Bad Request:      `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 400 – Bad Request&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;h1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} h2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} h3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} body {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} b {font-family:Tahoma,Arial,sans-serif;color:wh // Output truncated...`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;\u0098\u00c5\u00aab\u00e9A\u00e7\ud9a9\udcd3&quot;: &quot;Z&quot;, &quot;\u00e7\u00e6;e\u00a9&quot;: &quot;)\uda45\udf0f\ud971\udfad\u0082\udab4\udc91\ns\u00ad0&quot;, &quot;\u0086\u00a8\u0001&quot;: &quot;\u5a17&quot;, &quot;&quot;: &quot;\u00aa\uda87\udd78\u00c5\u0086\u0000&quot;}' http://122.112.193.220:30005/loggers/V%F1%B0%B5%BF%F3%95%AC%BF%0A%C3%BC%C2%A2%5C" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="PUT /error" time="0.042088">
+			<failure type="failure" message="1. Test Case ID: WWm0UH  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 201, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247905977,&quot;status&quot;:999,&quot;error&quot;:&quot;None&quot;,&quot;message&quot;:&quot;No message available&quot;}`  Reproduce with:      curl -X PUT -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/admin_trip" time="0.998641">
+			<failure type="failure" message="1. Test Case ID: ScMQ33  - Server error  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247906612,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;exception&quot;:&quot;java.lang.NullPointerException&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/admin_trip&quot;}`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/api/v1/travelservice/admin_trip" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/trips" time="0.199330">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/welcome" time="0.063355">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /auditevents" time="2.478722">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /auditevents.json" time="2.542202">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /autoconfig" time="0.054405">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /autoconfig.json" time="0.054105">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /beans" time="0.060764">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /beans.json" time="0.087936">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /configprops" time="0.051279">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /configprops.json" time="0.057104">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /dump" time="0.064123">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /dump.json" time="0.058028">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /env" time="0.056874">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /env.json" time="0.056152">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /env/{name}" time="1.170204">
+			<failure type="failure" message="1. Test Case ID: imKQGl  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  - Undocumented Content-Type      Received: text/html;charset=utf-8     Documented: application/vnd.spring-boot.actuator.v1+json, application/json  - Undocumented HTTP status code      Received: 400     Documented: 200, 401, 403, 404  [400] Bad Request:      `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 400 – Bad Request&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;h1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} h2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} h3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} body {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} b {font-family:Tahoma,Arial,sans-serif;color:wh // Output truncated...`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/env/%C2%9F%00%C3%BA%C2%B7" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /error" time="0.025892">
+			<failure type="failure" message="1. Test Case ID: jfNcIC  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247907910,&quot;status&quot;:999,&quot;error&quot;:&quot;None&quot;,&quot;message&quot;:&quot;No message available&quot;}`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /heapdump" time="0.053034">
+			<failure type="failure" message="1. Test Case ID: lSjkGE  - Missing Content-Type header      The following media types are documented in the schema:     - `application/octet-stream`  - Undocumented HTTP status code      Received: 406     Documented: 200, 401, 403, 404  [406] Not Acceptable:      &lt;EMPTY&gt;  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' 'http://122.112.193.220:30005/heapdump?live=null&amp;live=null'" />
+			<failure type="failure" message="1. Test Case ID: 8hCsM6  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  [406] Not Acceptable:      &lt;EMPTY&gt;  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/heapdump" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /heapdump.json" time="0.046456">
+			<failure type="failure" message="1. Test Case ID: G8cj5U  - Missing Content-Type header      The following media types are documented in the schema:     - `application/octet-stream`  - Undocumented HTTP status code      Received: 406     Documented: 200, 401, 403, 404  [406] Not Acceptable:      &lt;EMPTY&gt;  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' 'http://122.112.193.220:30005/heapdump.json?live=null&amp;live=null'" />
+			<failure type="failure" message="1. Test Case ID: T3novO  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  [406] Not Acceptable:      &lt;EMPTY&gt;  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/heapdump.json" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /info" time="0.056228">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /info.json" time="0.057742">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /loggers" time="0.074337">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /loggers.json" time="0.140649">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /loggers/{name}" time="0.743744">
+			<failure type="failure" message="1. Test Case ID: N865Cz  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  - Undocumented Content-Type      Received: text/html;charset=utf-8     Documented: application/vnd.spring-boot.actuator.v1+json, application/json  - Undocumented HTTP status code      Received: 400     Documented: 200, 401, 403, 404  [400] Bad Request:      `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 400 – Bad Request&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;h1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} h2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} h3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} body {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} b {font-family:Tahoma,Arial,sans-serif;color:wh // Output truncated...`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/loggers/%C2%9F%00%C3%BA%C2%B7" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /mappings" time="0.130273">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /mappings.json" time="0.157252">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /metrics" time="0.052542">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /metrics.json" time="0.051032">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /metrics/{name}" time="0.860483">
+			<failure type="failure" message="1. Test Case ID: YKUr46  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  - Undocumented Content-Type      Received: text/html;charset=utf-8     Documented: application/vnd.spring-boot.actuator.v1+json, application/json  - Undocumented HTTP status code      Received: 400     Documented: 200, 401, 403, 404  [400] Bad Request:      `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 400 – Bad Request&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;h1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} h2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} h3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} body {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} b {font-family:Tahoma,Arial,sans-serif;color:wh // Output truncated...`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/metrics/%C2%9F%00%C3%BA%C2%B7" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /trace" time="0.072812">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /trace.json" time="0.059873">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="HEAD /error" time="0.023737">
+			<failure type="failure" message="1. Test Case ID: oYUVRX  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 204, 403  [500] Internal Server Error:      &lt;EMPTY&gt;  Reproduce with:      curl -X HEAD -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="OPTIONS /error" time="0.030973">
+			<failure type="failure" message="1. Test Case ID: nvxjp1  - JSON deserialization error      Response must be valid JSON with 'Content-Type: application/json' header:        Expecting value: line 1 column 1 (char 0)  - Missing Content-Type header      The following media types are documented in the schema:     - `text/html`  [200] OK:      &lt;EMPTY&gt;  Reproduce with:      curl -X OPTIONS -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="PATCH /error" time="0.025928">
+			<failure type="failure" message="1. Test Case ID: 3KOwDP  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 204, 403  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247908777,&quot;status&quot;:999,&quot;error&quot;:&quot;None&quot;,&quot;message&quot;:&quot;No message available&quot;}`  Reproduce with:      curl -X PATCH -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="DELETE /error" time="0.033433">
+			<failure type="failure" message="1. Test Case ID: sPssW6  - Server error  - Undocumented Content-Type      Received: application/json;charset=UTF-8     Documented: text/html  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 204, 403  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247908793,&quot;status&quot;:999,&quot;error&quot;:&quot;None&quot;,&quot;message&quot;:&quot;No message available&quot;}`  Reproduce with:      curl -X DELETE -H 'Authorization: [Filtered]' http://122.112.193.220:30005/error" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="POST /api/v1/travelservice/trip_detail" time="0.064113">
+			<failure type="failure" message="1. Test Case ID: itE8Ih  - Undocumented HTTP status code      Received: 400     Documented: 200, 201, 401, 403, 404  [400] Bad Request:      `{&quot;timestamp&quot;:1772247908848,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Can not deserialize instance of java.lang.String out of START_OBJECT token; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Can not deserialize instance of java.lang.String out of START_OBJECT token\n at [Source: java.io.PushbackInputStream@6494ef2f; line: 1, column: 72] (through reference chain: travel.entity.Tri // Output truncated...`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;from&quot;: &quot;&quot;, &quot;to&quot;: &quot;&quot;, &quot;travelDate&quot;: &quot;2000-01-01T00:00:00Z&quot;, &quot;tripId&quot;: {}}' http://122.112.193.220:30005/api/v1/travelservice/trip_detail" />
+			<failure type="failure" message="1. Test Case ID: nznrLU  - Server error  - Undocumented HTTP status code      Received: 500     Documented: 200, 201, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247918806,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;exception&quot;:&quot;java.lang.NullPointerException&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/trip_detail&quot;}`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://122.112.193.220:30005/api/v1/travelservice/trip_detail" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="PUT /api/v1/travelservice/trips" time="2.842947">
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/routes/{tripId}" time="1.107536">
+			<failure type="failure" message="1. Test Case ID: Qy1i15  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  - Undocumented HTTP status code      Received: 400     Documented: 200, 401, 403, 404  [400] Bad Request:      `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 400 – Bad Request&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;h1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} h2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} h3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} body {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} b {font-family:Tahoma,Arial,sans-serif;color:wh // Output truncated...`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/api/v1/travelservice/routes/%C2%9F%00%C3%BA%C2%B7" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/train_types/{tripId}" time="0.140882">
+			<failure type="failure" message="1. Test Case ID: FkYRNP  - Server error  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247922141,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;exception&quot;:&quot;java.lang.StringIndexOutOfBoundsException&quot;,&quot;message&quot;:&quot;String index out of range: 0&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/train_types/.exe&quot;}`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/api/v1/travelservice/train_types/.exe" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /api/v1/travelservice/trips/{tripId}" time="0.119061">
+			<failure type="failure" message="1. Test Case ID: 6FrifE  - Server error  - Undocumented HTTP status code      Received: 500     Documented: 200, 401, 403, 404  [500] Internal Server Error:      `{&quot;timestamp&quot;:1772247922222,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;exception&quot;:&quot;java.lang.StringIndexOutOfBoundsException&quot;,&quot;message&quot;:&quot;String index out of range: 0&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/trips/.exe&quot;}`  Reproduce with:      curl -X GET -H 'Authorization: [Filtered]' http://122.112.193.220:30005/api/v1/travelservice/trips/.exe" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="DELETE /api/v1/travelservice/trips/{tripId}" time="0.066200">
+			<failure type="failure" message="1. Test Case ID: NrthL3  - Undocumented HTTP status code      Received: 404     Documented: 200, 401, 204, 403  [404] Not Found:      `{&quot;timestamp&quot;:1772247922260,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/travelservice/trips/%C3%B0%C2%85%F0%B8%98%9C&quot;}`  Reproduce with:      curl -X DELETE -H 'Authorization: [Filtered]' http://122.112.193.220:30005/api/v1/travelservice/trips/%C3%B0%C2%85%F0%B8%98%9C" />
+			<skipped type="skipped">No examples in schema</skipped>
+		</testcase>
+		<testcase name="GET /health">
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+		</testcase>
+		<testcase name="Error" />
+		<testcase name="GET /health.json">
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+			<error type="error">Schema Error
+
+Unresolvable reference in the schema
+
+Error details:
+    Reference: #/definitions/Principal
+    Component does not exist in the schema.</error>
+		</testcase>
+		<testcase name="Stateful tests" time="14.737246">
+			<failure type="failure" message="1. Test Case ID: pnAQGh  - API rejected schema-compliant request      Valid data should have been accepted     Expected: 2xx, 401, 403, 404, 409, 5xx  [400] Bad Request:      `{&quot;timestamp&quot;:1772247922614,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Can not deserialize value of type java.util.Date from String \&quot;7994-08-09T00:46:52.799197+15:21\&quot;: not a valid representation (error: Failed to parse Date value '7994-08-09T00:46:52.799197+15:21': Can not parse date \&quot;7994-08-09T00:46:52.799197+1521\&quot;: while it seems to fit format 'yyyy-MM-dd'T'HH:mm:ss.SSSZ', parsing fails (leniency? nul // Output truncated...`  Reproduce with:      curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{&quot;tripId&quot;: &quot;&quot;, &quot;routeId&quot;: &quot;\ud8d7\udff6\ud8bb\uded2&quot;, &quot;(\u256f\u00b0\u25a1\u00b0\uff09\u256f\ufe35 \u253b\u2501\u253b)&quot;: {}, &quot;\udb66\uddc2\udad9\udfffh&quot;: -4.058743722501512e+16, &quot;startingTime&quot;: &quot;7994-08-09T00:46:52.799197+15:21&quot;, &quot;startingStationId&quot;: &quot;\u00f9\u00e6\u0017&quot;, &quot;\u0006&quot;: {}, &quot;endTime&quot;: &quot;1446-07-14T02:56:58.403540Z&quot;, &quot;\u0003h\u00eb&quot;: [36893488147419103232, {&quot;\\_&quot;: &quot;\uda55\ude09\b&quot;}, [false, -4.162954432417078e+16, -18]]}' http://122.112.193.220:30005/api/v1/travelservice/trips" />
+		</testcase>
+	</testsuite>
+</testsuites>

@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: schemathesis-backend
+  datasource:
+    url: jdbc:mysql://127.0.0.1:31140/apitest?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password: Root@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-handlers-package: com.schemathesis.typehandler
+
+# Schemathesis CLI 配置：命令行可执行文件名（需已安装 schemathesis 或 uv）
+schemathesis:
+  # 使用 "uvx schemathesis" 或 "st" 或 "schemathesis"；uvx 无需本地安装
+  cli-command: uvx schemathesis
+  # 报告与工作目录根路径（每次 run 会在其下创建 runId 子目录）
+  report-dir: ${user.dir}/schemathesis-reports
+  # 单次执行超时（秒），0 表示不限制
+  run-timeout-seconds: 0
+  # 是否在启动时检查 CLI 可用（可选）
+  check-cli-on-startup: false
+
+# 硅基流动 AI 分析配置
+ai:
+  base-url: https://api.siliconflow.cn/v1
+  api-key: sk-marpseaepkworxyqzfruxmrygwfcqmlifvsfuyzdcvcpkxsd
+  model: deepseek-ai/DeepSeek-V3
+  max-tokens: 2048
+  temperature: 0.3
+
+# 日志
+logging:
+  level:
+    com.schemathesis: DEBUG
+    com.schemathesis.mapper: INFO
+    org.springframework.web: INFO
